@@ -1,82 +1,63 @@
-namespace Tennis
+using System;
+
+namespace Tennis;
+
+public class TennisGame1(string player1Name, string player2Name) : ITennisGame
 {
-    public class TennisGame1 : ITennisGame
+    private int _member1Score = 0;
+    private int _member2Score = 0;
+
+    public void WonPoint(string playerName)
     {
-        private int m_score1 = 0;
-        private int m_score2 = 0;
-        private string player1Name;
-        private string player2Name;
+        if (playerName == player1Name)
+            _member1Score += 1;
+        else
+            _member2Score += 1;
+    }
 
-        public TennisGame1(string player1Name, string player2Name)
+    public string GetScore()
+    {
+        if (_member1Score == _member2Score)
+            return GetPlayersEqualScoreResult();
+            
+        if (_member1Score >= 4 || _member2Score >= 4)
+            return GetPlayersMaxScoreResult();
+            
+        return GetPlayerScoreResult(_member1Score) + "-" + GetPlayerScoreResult(_member2Score);
+    }
+
+    private string GetPlayersEqualScoreResult()
+    {
+        return _member1Score switch
         {
-            this.player1Name = player1Name;
-            this.player2Name = player2Name;
-        }
+            0 => "Love-All",
+            1 => "Fifteen-All",
+            2 => "Thirty-All",
+            _ => "Deuce"
+        };
+    }
 
-        public void WonPoint(string playerName)
+    private string GetPlayersMaxScoreResult()
+    {
+        var scoreDifference = _member1Score - _member2Score;
+        return scoreDifference switch
         {
-            if (playerName == "player1")
-                m_score1 += 1;
-            else
-                m_score2 += 1;
-        }
+            1 => "Advantage player1",
+            -1 => "Advantage player2",
+            >= 2 => "Win for player1",
+            _ => "Win for player2"
+        };
+    }
 
-        public string GetScore()
+    private string GetPlayerScoreResult(int  playerScore)
+    {
+        return playerScore switch
         {
-            string score = "";
-            var tempScore = 0;
-            if (m_score1 == m_score2)
-            {
-                switch (m_score1)
-                {
-                    case 0:
-                        score = "Love-All";
-                        break;
-                    case 1:
-                        score = "Fifteen-All";
-                        break;
-                    case 2:
-                        score = "Thirty-All";
-                        break;
-                    default:
-                        score = "Deuce";
-                        break;
-
-                }
-            }
-            else if (m_score1 >= 4 || m_score2 >= 4)
-            {
-                var minusResult = m_score1 - m_score2;
-                if (minusResult == 1) score = "Advantage player1";
-                else if (minusResult == -1) score = "Advantage player2";
-                else if (minusResult >= 2) score = "Win for player1";
-                else score = "Win for player2";
-            }
-            else
-            {
-                for (var i = 1; i < 3; i++)
-                {
-                    if (i == 1) tempScore = m_score1;
-                    else { score += "-"; tempScore = m_score2; }
-                    switch (tempScore)
-                    {
-                        case 0:
-                            score += "Love";
-                            break;
-                        case 1:
-                            score += "Fifteen";
-                            break;
-                        case 2:
-                            score += "Thirty";
-                            break;
-                        case 3:
-                            score += "Forty";
-                            break;
-                    }
-                }
-            }
-            return score;
-        }
+            0 => "Love",
+            1 => "Fifteen",
+            2 => "Thirty",
+            3 => "Forty",
+            _ => throw new ArgumentOutOfRangeException(nameof(playerScore), playerScore, null)
+        };
     }
 }
-
