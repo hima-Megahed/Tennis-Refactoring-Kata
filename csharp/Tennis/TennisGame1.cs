@@ -4,8 +4,8 @@ namespace Tennis;
 
 public class TennisGame1(string player1Name, string player2Name) : ITennisGame
 {
-    private int _player1Score = 0;
-    private int _player2Score = 0;
+    private int _player1Score;
+    private int _player2Score;
 
     public void WonPoint(string playerName)
     {
